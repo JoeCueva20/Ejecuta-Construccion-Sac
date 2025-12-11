@@ -1,0 +1,647 @@
+@font-face {
+    font-family: 'MomoTrustDisplay';
+    src: url('../fonts/MomoTrustDisplay-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'ConcertOne';
+    src: url('../fonts/ConcertOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsansMedium';
+    src: url('../fonts/Parkinsans-Medium.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsansSemiBold';
+    src: url('../fonts/Parkinsans-SemiBold.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsanVariable';
+    src: url('../fonts/Parkinsans-VariableFont_wght.ttf');
+}
+
+:root {
+    --color_text_one: #ffffff;
+    --color_text_two: #EE0613;
+    --color_text_three: #3E3E3D;
+    --color_text_secondary: #ddddddea;
+    --color_text_tertiary: #141414f5;
+    --color_text_room: #e60510d3;
+    --color-fond-text: #ffffffe1;
+    --bg-dark: #ffffffec;
+    --card: #2a2a2af5;
+    --text-light: #e2e2e2;
+    --accent: #ff0800;
+    --accent-soft: #b6b6b6;
+    --border: #3a3a3a;
+}
+
+* {
+    padding: 3px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #2929291c;
+}
+
+/*****************************************************************************************************/
+/******************************* SECCION TOPBAR Y CONTENIDO DE FONDO *********************************/
+/*****************************************************************************************************/
+
+.topbar_contact_info {
+    width: 99%;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--color_text_tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 100;
+    font-family: 'ConcertOne', sans-serif;
+    font-size: 14px;
+    position: relative;
+    margin-left: 7px;
+    border-radius: 9px;
+}
+
+.topbar_left {
+    display: flex;
+    gap: 25px;
+    color: var(--color_text_secondary);
+}
+
+.topbar_left span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px;
+}
+
+.topbar_left i {
+    color: var(--color_text_two);
+}
+
+.topbar_right {
+    display: flex;
+    gap: 15px;
+}
+
+.topbar_right a {
+    color: var(--color_text_one);
+    font-size: 18px;
+    transition: all 0.3s ease;
+    padding: 3px;
+}
+
+.topbar_right a:hover {
+    color: var(--color_text_two);
+    transform: scale(1.1);
+}
+
+.main_wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.video_background_container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -10;
+    /* border-radius: 30px; */
+}
+
+.video_background_element {
+    /* width: 100%; */
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 3px;
+}
+
+.container_section_home_hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    padding-top: 100px;
+}
+
+.container_section_home_hero_text_overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    flex-direction: column;
+    padding: 0 60px;
+}
+
+.section-titles {
+    font-family: 'MomoTrustDisplay';
+    color: var(--color-fond-text);
+    font-size: 6em;
+    text-align: center;
+}
+
+.section-subtitle {
+    font-family: 'MomoTrustDisplay';
+    font-size: 2em;
+    color: var(--color-fond-text);
+    text-align: center;
+}
+
+.container_section_home_header_main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 10px 60px;
+}
+
+.container_section_home_navigation_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container_section_home_navigation_logo_box {
+    display: flex;
+    align-items: center;
+}
+
+.container_section_home_navigation_logo_box img {
+    width: 115px;
+    height: auto;
+}
+
+.container_section_home_navigation_menu_container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.container_section_home_navigation_menu_list_ul {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    justify-content: center;
+    list-style: none;
+    position: relative;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+}
+
+.container_section_home_navigation_menu_list_ul li a:hover {
+    color: var(--color_text_one);
+}
+
+.submenu_dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(20, 20, 20, 0.90);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--color_text_tertiary);
+    border-radius: 6px;
+    list-style: none;
+    padding: 10px 0;
+    margin: 3px 0 0 0;
+    min-width: 200px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 var(--color_text_tertiary);
+}
+
+.container_section_home_navigation_menu_list_ul li:hover>.submenu_dropdown {
+    display: flex;
+}
+
+.submenu_dropdown li {
+    width: 100%;
+}
+
+.submenu_dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--color_text_one);
+    text-decoration: none;
+    font-family: 'ConcertOne';
+    font-size: 16px;
+    transition: all 0.15s ease-in-out;
+}
+
+.submenu_dropdown li a:hover {
+    background: var(--color_text_room);
+    padding-left: 20px;
+}
+
+.container_section_home_navigation_menu_list_ul li {
+    position: relative;
+    overflow: visible;
+}
+
+.brutalist-btn i {
+    margin-left: 5px;
+    font-size: 10px;
+    transition: transform 0.6s ease;
+}
+
+.container_section_home_navigation_menu_list_ul li:hover .brutalist-btn i {
+    transform: rotate(180deg);
+}
+
+.container_section_home_navigation_menu_list_ul li a:hover {
+    color: var(--color_text_room);
+}
+
+.brutalist-btn {
+    display: inline-block;
+    font-family: 'ConcertOne';
+    padding: 5px 10px;
+    font-weight: 400;
+    color: var(--color_text_one);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.submenu_dropdown li a:hover {
+    color: var(--bg-dark);
+}
+
+/*****************************************************************************************************/
+/********************************* SECCION INFORMACION IIEE SERVICIO *********************************/
+/*****************************************************************************************************/
+
+.servicios-comunicaciones-section {
+    padding: 90px 40px;
+    margin: 8px;
+    border-radius: 7px;
+    background: var(--bg-dark);
+    text-align: center;
+}
+
+.intro-servicios-comunicaciones h2 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color_text_tertiary);
+    font-family: 'ConcertOne';
+}
+
+.intro-servicios-comunicaciones p {
+    font-family: 'ParkinsansSemiBold';
+    margin: 18px auto 50px;
+    max-width: 780px;
+    font-size: 1.1rem;
+    color: var(--color_text_three);
+    line-height: 1.7;
+}
+
+.servicios-comunicaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.servicio-item {
+    padding: 20px;
+}
+
+.servicio-icon {
+    font-size: 40px;
+    color: #2c02c4;
+    margin-bottom: 15px;
+}
+
+.servicio-item h3 {
+    font-family: 'ConcertOne';
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    color: var(--color_text_tertiary);
+    font-weight: 600;
+}
+
+.servicio-item p {
+    font-family: 'ParkinsansMedium';
+    font-size: 1rem;
+    color: var(--border);
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+
+/*****************************************************************************************************/
+/*********************************************** PILARES ********************************************/
+/*****************************************************************************************************/
+
+.beneficios-full {
+    margin: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg-dark);
+}
+
+.beneficios-full-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+}
+
+.beneficio-box {
+    padding: 30px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.beneficio-box i {
+    font-size: 40px;
+    color: var(--color_text_tertiary);
+    margin-bottom: 15px;
+}
+
+.beneficio-box h3 {
+    font-family: 'ConcertOne';
+    color: var(--color_text_tertiary);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.beneficio-box p {
+    font-family: 'ParkinsansMedium';
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--border);
+}
+
+.beneficios-full-grid .a:hover {
+    background-color: rgba(27, 27, 27, 0.212);
+}
+
+.beneficios-full-grid .b:hover {
+    background-color: rgba(229, 255, 0, 0.212);
+}
+
+.beneficios-full-grid .c:hover {
+    background-color: rgba(255, 173, 20, 0.212);
+}
+
+.beneficios-full-grid .d:hover {
+    background-color: rgba(255, 0, 0, 0.212);
+}
+
+
+/*****************************************************************************************************/
+/************************************** VENTANA FLOTANTE *********************************************/
+/*****************************************************************************************************/
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 30px;
+  border-radius: 18px;
+  text-align: center;
+
+  box-shadow:
+    0px 8px 22px rgba(0, 0, 0, 0.25),
+    0px 0px 0px 2px #e5e5e5 inset;
+
+  position: relative;
+  animation: modalFade 0.35s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #444;
+}
+
+.modal-close:hover {
+  color: #e60000;
+}
+
+.modal-title {
+  font-family: 'ConcertOne';
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.modal-title i {
+  color: #d50000;
+}
+
+.modal-text {
+  font-family: 'ConcertOne';
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.modal-question {
+  font-family: 'ConcertOne';
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.modal-actions {
+
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+}
+
+.btn {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn i {
+  margin-right: 6px;
+}
+
+.modal-btn-yes {
+  background: #d50000;
+  color: white;
+}
+
+.modal-btn-yes:hover {
+  background: #a80000;
+}
+
+.modal-btn-no {
+  background: #f2f2f2;
+  color: #333;
+}
+
+.modal-btn-no:hover {
+  background: #e4e4e4;
+}
+
+/*****************************************************************************************************/
+/************************************************ FOOTER ******************************************/
+/*****************************************************************************************************/
+
+.footer {
+  width: 100%;
+  margin-top: 50px;
+  color: #fff;
+  padding: 40px 20px 20px 20px;
+  background-color: var(--color_text_tertiary);
+  font-family: 'Poppins', sans-serif;
+  border-radius: 10px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-about {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+
+.footer-about p {
+  margin-top: 10px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.footer-logo {
+  width: 200px;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+  flex: 1 1 200px;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.footer-links ul li a:hover {
+  color: var(--color_text_room);
+  font-weight: bold;
+}
+
+.footer-contact p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-social .social-icons a {
+  color: #fff;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: var(--color_text_room);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+

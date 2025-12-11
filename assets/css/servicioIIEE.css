@@ -1,0 +1,1313 @@
+@font-face {
+    font-family: 'MomoTrustDisplay';
+    src: url('../fonts/MomoTrustDisplay-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'ConcertOne';
+    src: url('../fonts/ConcertOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsansMedium';
+    src: url('../fonts/Parkinsans-Medium.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsansSemiBold';
+    src: url('../fonts/Parkinsans-SemiBold.ttf');
+}
+
+@font-face {
+    font-family: 'ParkinsanVariable';
+    src: url('../fonts/Parkinsans-VariableFont_wght.ttf');
+}
+
+:root {
+    --color_text_one: #ffffff;
+    --color_text_two: #EE0613;
+    --color_text_three: #3E3E3D;
+    --color_text_secondary: #ddddddea;
+    --color_text_tertiary: #141414f5;
+    --color_text_room: #e60510d3;
+    --color-fond-text: #ffffffe1;
+    --bg-dark: #ffffffec;
+    --card: #2a2a2af5;
+    --text-light: #e2e2e2;
+    --accent: #ff0800;
+    --accent-soft: #b6b6b6;
+    --border: #3a3a3a;
+}
+
+* {
+    padding: 3px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #2929291c;
+}
+
+/*****************************************************************************************************/
+/******************************* SECCION TOPBAR Y CONTENIDO DE FONDO *********************************/
+/*****************************************************************************************************/
+
+.topbar_contact_info {
+    width: 99%;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--color_text_tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 100;
+    font-family: 'ConcertOne', sans-serif;
+    font-size: 14px;
+    position: relative;
+    margin-left: 7px;
+    border-radius: 9px;
+}
+
+.topbar_left {
+    display: flex;
+    gap: 25px;
+    color: var(--color_text_secondary);
+}
+
+.topbar_left span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px;
+}
+
+.topbar_left i {
+    color: var(--color_text_two);
+}
+
+.topbar_right {
+    display: flex;
+    gap: 15px;
+}
+
+.topbar_right a {
+    color: var(--color_text_one);
+    font-size: 18px;
+    transition: all 0.3s ease;
+    padding: 3px;
+}
+
+.topbar_right a:hover {
+    color: var(--color_text_two);
+    transform: scale(1.1);
+}
+
+.main_wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.video_background_container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -10;
+    /* border-radius: 30px; */
+}
+
+.video_background_element {
+    /* width: 100%; */
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 3px;
+}
+
+.container_section_home_hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    padding-top: 100px;
+}
+
+.container_section_home_hero_text_overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    flex-direction: column;
+    padding: 0 60px;
+}
+
+.section-titles {
+    font-family: 'MomoTrustDisplay';
+    color: var(--color-fond-text);
+    font-size: 6em;
+    text-align: center;
+}
+
+.section-subtitle {
+    font-family: 'MomoTrustDisplay';
+    font-size: 2em;
+    color: var(--color-fond-text);
+    text-align: center;
+}
+
+.container_section_home_header_main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 10px 60px;
+}
+
+.container_section_home_navigation_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container_section_home_navigation_logo_box {
+    display: flex;
+    align-items: center;
+}
+
+.container_section_home_navigation_logo_box img {
+    width: 115px;
+    height: auto;
+}
+
+.container_section_home_navigation_menu_container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.container_section_home_navigation_menu_list_ul {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    justify-content: center;
+    list-style: none;
+    position: relative;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+}
+
+.container_section_home_navigation_menu_list_ul li a:hover {
+    color: var(--color_text_one);
+}
+
+.submenu_dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(20, 20, 20, 0.90);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--color_text_tertiary);
+    border-radius: 6px;
+    list-style: none;
+    padding: 10px 0;
+    margin: 3px 0 0 0;
+    min-width: 200px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 var(--color_text_tertiary);
+}
+
+.container_section_home_navigation_menu_list_ul li:hover>.submenu_dropdown {
+    display: flex;
+}
+
+.submenu_dropdown li {
+    width: 100%;
+}
+
+.submenu_dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--color_text_one);
+    text-decoration: none;
+    font-family: 'ConcertOne';
+    font-size: 16px;
+    transition: all 0.15s ease-in-out;
+}
+
+.submenu_dropdown li a:hover {
+    background: var(--color_text_room);
+    padding-left: 20px;
+}
+
+.container_section_home_navigation_menu_list_ul li {
+    position: relative;
+    overflow: visible;
+}
+
+.brutalist-btn i {
+    margin-left: 5px;
+    font-size: 10px;
+    transition: transform 0.6s ease;
+}
+
+.container_section_home_navigation_menu_list_ul li:hover .brutalist-btn i {
+    transform: rotate(180deg);
+}
+
+.container_section_home_navigation_menu_list_ul li a:hover {
+    color: var(--color_text_room);
+}
+
+.brutalist-btn {
+    display: inline-block;
+    font-family: 'ConcertOne';
+    padding: 5px 10px;
+    font-weight: 400;
+    color: var(--color_text_one);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.submenu_dropdown li a:hover {
+    color: var(--bg-dark);
+}
+
+/*****************************************************************************************************/
+/********************************* SECCION INFORMACION IIEE SERVICIO *********************************/
+/*****************************************************************************************************/
+
+.servicios-electricos-section {
+    /* width: 100%; */
+    padding: 90px 40px;
+    margin: 8px;
+    border-radius: 7px;
+    background: var(--bg-dark);
+    text-align: center;
+}
+
+.intro-servicios-electricos h2 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color_text_tertiary);
+    font-family: 'ConcertOne';
+}
+
+.intro-servicios-electricos p {
+    font-family: 'ParkinsansSemiBold';
+    margin: 18px auto 50px;
+    max-width: 780px;
+    font-size: 1.1rem;
+    color: var(--color_text_three);
+    line-height: 1.7;
+}
+
+.servicios-electricos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.servicio-item {
+    padding: 20px;
+}
+
+.servicio-icon {
+    font-size: 40px;
+    color: #ffe600;
+    margin-bottom: 15px;
+}
+
+.servicio-item h3 {
+    font-family: 'ConcertOne';
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    color: var(--color_text_tertiary);
+    font-weight: 600;
+}
+
+.servicio-item p {
+    font-family: 'ParkinsansMedium';
+    font-size: 1rem;
+    color: var(--border);
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/*****************************************************************************************************/
+/*********************************************** PILARES ********************************************/
+/*****************************************************************************************************/
+
+.beneficios-full {
+    margin: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg-dark);
+}
+
+.beneficios-full-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+}
+
+.beneficio-box {
+    padding: 30px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.beneficio-box i {
+    font-size: 40px;
+    color: var(--color_text_tertiary);
+    margin-bottom: 15px;
+}
+
+.beneficio-box h3 {
+    font-family: 'ConcertOne';
+    color: var(--color_text_tertiary);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.beneficio-box p {
+    font-family: 'ParkinsansMedium';
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--border);
+}
+
+.beneficios-full-grid .a:hover {
+    background-color: rgba(27, 27, 27, 0.055);
+}
+.beneficios-full-grid .b:hover {
+    background-color: rgba(27, 27, 27, 0.055);
+}
+.beneficios-full-grid .c:hover {
+    background-color: rgba(27, 27, 27, 0.055);
+}
+.beneficios-full-grid .d:hover {
+    background-color: rgba(27, 27, 27, 0.055);
+}
+
+/*****************************************************************************************************/
+/******************************************* BOTON BARRA DE AYUDA **************************************/
+/*****************************************************************************************************/
+
+.barra-ayuda-fixed {
+  position: fixed;
+  bottom: 0;
+  width: 99.1%;
+  margin: -3px;
+  border-radius: 15px 15px 0 0;
+  background: #222222d2;
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(15, 15, 15, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 20px;
+  z-index: 9999;
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.6s ease forwards;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.barra-ayuda-contenido {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.barra-ayuda-textos h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 400;
+  font-family: 'MomoTrustDisplay';
+}
+
+.barra-ayuda-textos h4 span {
+  color: #ff4040;
+}
+
+.barra-ayuda-textos p {
+  color: #ccc;
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-family: 'MomoTrustDisplay';
+}
+
+.barra-ayuda-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.barra-ayuda-actions a {
+  text-decoration: none;
+}
+
+.btn-whatsapp {
+  background: #25d3653f;
+  color: #25eb0b;
+  font-size: 15px;
+  padding: 8px 8px;
+  border-radius: 50%;
+  display: flex;
+}
+
+.btn-whatsapp:hover {
+  transform: scale(1.1);
+  transition: 0.25s ease;
+}
+
+.btn-up {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 8px 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-up.rotate {
+  transform: rotate(360deg);
+}
+
+.btn-up:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transition: .25s ease;
+}
+
+#panel-contacto {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 80%;
+  padding: 0 200px 0 200px;
+  background: rgba(18, 18, 18, 0.55);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+  transition: bottom 0.6s ease;
+  z-index: 9998;
+}
+
+#panel-contacto.active {
+  bottom: 0px;
+}
+
+.panel-content {
+  color: white;
+  font-family: sans-serif;
+}
+
+.panel-grid {
+  display: grid;
+  margin-top: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 25px;
+}
+
+.panel-grid .item {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.3s ease;
+}
+
+.panel-grid .item:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.panel-grid i {
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: #fffffff6;
+}
+
+.panel-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.panel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.panel-extra-contacto h3 {
+  margin-top: -20px;
+  font-family: 'ParkinsansSemiBold';
+  font-size: 13px;
+  font-weight: 100;
+}
+
+.extra-links a{
+  text-decoration: none;
+  color: var(--color_text_secondary);
+  font-size: 13px;
+}
+
+.extra-links a:hover {
+  color: var(--color_text_one);
+  transition: 0.3s ease;
+}
+
+.extra-links .email{
+  color: #0099ff;
+}
+
+.extra-links .wsp{
+  color: #1ebe5d;
+}
+
+.beneficio {
+  padding: 15px;
+  margin: 15px;
+  background: #05050500;
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/*****************************************************************************************************/
+/************************************** VENTANA FLOTANTE *********************************************/
+/*****************************************************************************************************/
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 30px;
+  border-radius: 18px;
+  text-align: center;
+
+  box-shadow:
+    0px 8px 22px rgba(0, 0, 0, 0.25),
+    0px 0px 0px 2px #e5e5e5 inset;
+
+  position: relative;
+  animation: modalFade 0.35s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #444;
+}
+
+.modal-close:hover {
+  color: #e60000;
+}
+
+.modal-title {
+  font-family: 'ConcertOne';
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.modal-title i {
+  color: #d50000;
+}
+
+.modal-text {
+  font-family: 'ConcertOne';
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.modal-question {
+  font-family: 'ConcertOne';
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.modal-actions {
+
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+}
+
+.btn {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn i {
+  margin-right: 6px;
+}
+
+.modal-btn-yes {
+  background: #d50000;
+  color: white;
+}
+
+.modal-btn-yes:hover {
+  background: #a80000;
+}
+
+.modal-btn-no {
+  background: #f2f2f2;
+  color: #333;
+}
+
+.modal-btn-no:hover {
+  background: #e4e4e4;
+}
+
+
+/*****************************************************************************************************/
+/************************************************ FOOTER *********************************************/
+/*****************************************************************************************************/
+
+.footer {
+  width: 100%;
+  margin-top: 50px;
+  color: #fff;
+  padding: 40px 20px 20px 20px;
+  background-color: var(--color_text_tertiary);
+  font-family: 'Poppins', sans-serif;
+  border-radius: 10px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-about {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+
+.footer-about p {
+  margin-top: 10px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.footer-logo {
+  width: 200px;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+  flex: 1 1 200px;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.footer-links ul li a:hover {
+  color: var(--color_text_room);
+  font-weight: bold;
+}
+
+.footer-contact p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-social .social-icons a {
+  color: #fff;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: var(--color_text_room);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+/*****************************************************************************************************/
+/************************************** MEDIA PARA CELULAR *******************************************/
+/*****************************************************************************************************/
+
+@media screen and (max-width: 768px) {
+  
+  .container_section_home_navigation_menu_container {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 80px 20px 20px;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 999;
+    border-left: 2px solid var(--color_text_tertiary);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+  }
+
+  .container_section_home_navigation_menu_container.active {
+    right: 0;
+  }
+
+  .container_section_home_navigation_menu_list_ul {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .container_section_home_navigation_menu_list_ul li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .container_section_home_navigation_menu_list_ul li a {
+    display: block;
+    padding: 15px 10px;
+    width: 100%;
+    color: var(--color_text_one);
+    transition: all 0.3s ease;
+  }
+
+  .container_section_home_navigation_menu_list_ul li a:hover {
+    background: rgba(238, 6, 19, 0.2);
+    padding-left: 20px;
+  }
+
+  .submenu_dropdown {
+    position: static;
+    display: none;
+    background: rgba(30, 30, 30, 0.95);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    min-width: 100%;
+  }
+
+  .container_section_home_navigation_menu_list_ul li.submenu-active > .submenu_dropdown {
+    display: flex;
+  }
+
+  .submenu_dropdown li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .submenu_dropdown li a {
+    padding: 12px 10px 12px 30px;
+    font-size: 14px;
+  }
+
+  .submenu_dropdown li a:hover {
+    background: rgba(238, 6, 19, 0.3);
+    padding-left: 35px;
+  }
+
+  .menu_toggle_button_interactive {
+    display: flex;
+    z-index: 1000;
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--color_text_tertiary);
+    cursor: pointer;
+  }
+
+  .container_section_home_navigation_contact_actions {
+    display: flex;
+  }
+
+  /* .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 998;
+  } */
+
+  .menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .container_section_home_navigation_menu_container.active .container_section_home_navigation_menu_list_ul li {
+    animation: slideInRight 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .container_section_home_navigation_menu_container.active .container_section_home_navigation_menu_list_ul li:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .container_section_home_navigation_menu_container.active .container_section_home_navigation_menu_list_ul li:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .container_section_home_navigation_menu_container.active .container_section_home_navigation_menu_list_ul li:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .container_section_home_navigation_menu_container.active .container_section_home_navigation_menu_list_ul li:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* === RESPONSIVE 550PX === */
+@media screen and (max-width: 550px) {
+  * {
+    padding: 2px;
+  }
+
+  .topbar_contact_info {
+    padding: 5px;
+    margin: 0;
+  }
+
+  .topbar_left {
+    font-size: 10px;
+    gap: 5px;
+    display: flex;
+  }
+  
+  .topbar_right a {
+    font-size: 10px;
+    display: flex;
+    text-decoration: none;
+  }
+
+  .main_wrapper {
+    margin-top: 5px;
+    min-height: 50vh;
+  }
+
+  .container_section_home_navigation_menu_container {
+    width: 80%;
+  }
+
+  .video_background_container {
+    height: 50vh;
+    border-radius: 10px;
+  }
+
+  .video_background_element {
+    object-fit: cover;
+    object-position: center center;
+    height: 50vh;
+  }
+
+  .container_section_home_hero {
+    min-height: 50vh;
+    padding-top: 60px;
+  }
+
+  .container_section_home_hero_text_overlay {
+    width: 95%;
+    padding: 0 15px;
+  }
+
+  .section-titles {
+    font-size: 3em;
+  }
+
+  .section-subtitle {
+    font-size: 1.2em;
+  }
+
+  .container_section_home_header_main {
+    padding: 10px 15px;
+  }
+
+  .container_section_home_navigation_logo_box img {
+    width: 75px;
+  }
+
+  /* Sección Servicios Eléctricos */
+  .servicios-electricos-section {
+    padding: 50px 20px;
+  }
+
+  .intro-servicios-electricos h2 {
+    font-size: 1.8rem;
+  }
+
+  .intro-servicios-electricos p {
+    font-size: 1rem;
+    margin: 15px auto 35px;
+  }
+
+  .servicios-electricos-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .servicio-item {
+    padding: 15px;
+  }
+
+  .servicio-icon {
+    font-size: 35px;
+  }
+
+  .servicio-item h3 {
+    font-size: 1.2rem;
+  }
+
+  .servicio-item p {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  /* Beneficios Full */
+  .beneficios-full {
+    padding: 20px 10px;
+  }
+
+  .beneficios-full-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .beneficio-box {
+    padding: 25px 20px;
+  }
+
+  .beneficio-box i {
+    font-size: 35px;
+  }
+
+  .beneficio-box h3 {
+    font-size: 1.1rem;
+  }
+
+  .beneficio-box p {
+    font-size: 0.9rem;
+  }
+
+  /* Carrusel Infinito */
+  .carousel-section-infinite {
+    padding: 20px 0;
+  }
+
+  .carousel-text {
+    font-size: 35px;
+  }
+
+  .carousel-separator {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Panel de Ayuda */
+  .barra-ayuda-fixed {
+    padding: 8px 15px;
+  }
+
+  .barra-ayuda-textos h4 {
+    font-size: 12px;
+  }
+
+  .barra-ayuda-textos p {
+    font-size: 10px;
+  }
+
+  .btn-whatsapp,
+  .btn-up {
+    font-size: 13px;
+    padding: 6px;
+  }
+
+  #panel-contacto {
+    padding: 0 20px;
+    height: 85%;
+  }
+
+  .panel-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .panel-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .panel-grid .item {
+    padding: 15px;
+  }
+
+  .panel-grid i {
+    font-size: 20px;
+  }
+
+  .panel-extra-contacto h3 {
+    font-size: 12px;
+  }
+
+  .extra-links a {
+    font-size: 11px;
+  }
+
+  .beneficio {
+    padding: 12px;
+    margin: 10px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 30px 15px 15px 15px;
+  }
+
+  .footer-logo {
+    width: 150px;
+  }
+
+  .footer-links h4,
+  .footer-contact h4,
+  .footer-social h4 {
+    font-size: 14px;
+  }
+
+  .footer-links ul li a,
+  .footer-contact p {
+    font-size: 12px;
+  }
+
+  .footer-social .social-icons a {
+    font-size: 16px;
+    margin-right: 12px;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+  }
+}
+
+/* === RESPONSIVE 360PX === */
+@media screen and (max-width: 360px) {
+  
+  .topbar_contact_info {
+    display: flex;
+    width: 100%;
+  }
+
+  .topbar_left {
+    display: flex;
+    width: 50%;
+  }
+
+  .main_wrapper {
+    min-height: 45vh;
+  }
+
+  .video_background_container {
+    height: 45vh;
+  }
+
+  .video_background_element {
+    height: 45vh;
+  }
+
+  .container_section_home_hero {
+    min-height: 45vh;
+    padding-top: 50px;
+  }
+
+  .container_section_home_navigation_menu_container {
+    width: 85%;
+  }
+
+  .section-titles {
+    font-size: 2.5em;
+  }
+
+  .section-subtitle {
+    font-size: 1em;
+  }
+
+  .intro-servicios-electricos h2 {
+    font-size: 1.6rem;
+  }
+
+  .carousel-text {
+    font-size: 28px;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === HAMBURGUESA ICON ANIMATION === */
+.hamburger_icon_lines {
+  width: 26px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger_icon_lines span {
+  display: block;
+  width: 100%;
+  padding: 2px;
+  background: var(--color_text_one);
+  border-radius: 10px;
+  transition: all .35s ease;
+  margin-bottom: 3px;
+}
+
+.menu-toggle.active .hamburger_icon_lines span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background: var(--color_text_two);
+}
+
+.menu-toggle.active .hamburger_icon_lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active .hamburger_icon_lines span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  background: var(--color_text_two);
+}
